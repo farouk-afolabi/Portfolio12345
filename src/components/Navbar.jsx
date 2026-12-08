@@ -98,17 +98,17 @@ const Navbar = () => {
 
   const menuItems = [
     { href: '#home', label: 'Home' },
-    { href: '#about', label: 'About' },
-    { href: '#experience', label: 'Experience' },
-    { href: '#skills', label: 'Skills' },
     { href: '#projects', label: 'Projects' },
+    { href: '#skills', label: 'Skills' },
+    { href: '#experience', label: 'Experience' },
+    { href: '#about', label: 'About' },
     { href: '#contact', label: 'Contact' },
   ];
 
   return (
     <Nav>
       <NavContainer>
-        <Logo href="#home">Farouk's Portfolio</Logo>
+        <Logo href="#home">Farouk Afolabi</Logo>
         <NavLinks>
           {menuItems.map((item) => (
             <NavLink key={item.href} href={item.href}>

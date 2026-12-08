@@ -6,7 +6,7 @@ import { useState, useEffect } from 'react';
 
 // Styled Components
 const ContactSection = styled.section`
-  background-color: ${theme.colors.background};
+  background-color: ${theme.colors.backgroundLight};
   padding: ${theme.spacing['2xl']} 0;
   scroll-margin-top: 80px;
 `;

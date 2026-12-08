@@ -1,39 +1,15 @@
 import styled from '@emotion/styled';
 import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiMail, FiCpu, FiDownload } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiMail, FiDownload, FiMapPin, FiCheckCircle } from 'react-icons/fi';
 import { theme } from '../styles/theme';
 
-
-const Highlight = styled.span`
-  color: ${theme.colors.primary};
-  position: relative;
-  display: inline-block;
-
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: ${theme.colors.primary};
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.3s ease;
-  }
-
-  &:hover::after {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-`;
 
 const HeroSection = styled.section`
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding-top: 80px;
-  background: linear-gradient(135deg, ${theme.colors.background} 0%, ${theme.colors.backgroundDark} 100%);
+  padding: 110px 0 64px;
+  background: linear-gradient(135deg, ${theme.colors.background} 0%, #e8eefc 60%, #dbe4f7 100%);
   position: relative;
   overflow: hidden;
 `;
@@ -51,7 +27,6 @@ const HeroContainer = styled.div`
 
   @media (max-width: ${theme.breakpoints.md}) {
     grid-template-columns: 1fr;
-    text-align: center;
   }
 `;
 
@@ -61,48 +36,63 @@ const HeroContent = styled.div`
   gap: ${theme.spacing.md};
 `;
 
-const Greeting = styled(motion.h1)`
-  font-size: ${theme.fontSizes['4xl']};
-  color: ${theme.colors.text};
-  line-height: 1.2;
-`;
-
-const Name = styled(motion.span)`
-  font-size: ${theme.fontSizes['4xl']};
-  font-weight: 700;
+const Eyebrow = styled(motion.p)`
+  font-size: ${theme.fontSizes.sm};
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: ${theme.colors.primary};
-  display: block;
-  margin: ${theme.spacing.sm} 0;
 `;
 
-const Title = styled(motion.div)`
-  display: flex;
-  align-items: center;
-  gap: ${theme.spacing.sm};
-  font-size: ${theme.fontSizes.xl};
-  color: ${theme.colors.textSecondary};
-  margin-bottom: ${theme.spacing.md};
-
-  svg {
-    color: ${theme.colors.primary};
-  }
+const Name = styled(motion.h1)`
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: ${theme.colors.text};
+  letter-spacing: -0.02em;
 `;
 
 const Description = styled(motion.p)`
   font-size: ${theme.fontSizes.lg};
-  color: ${theme.colors.textSecondary};
-  max-width: 600px;
+  color: #334155;
+  max-width: 560px;
   line-height: 1.6;
+
+  strong {
+    color: ${theme.colors.text};
+  }
+`;
+
+const Facts = styled(motion.ul)`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+`;
+
+const Fact = styled.li`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid ${theme.colors.border};
+  font-size: ${theme.fontSizes.sm};
+  font-weight: 500;
+  color: ${theme.colors.text};
+
+  svg {
+    color: ${({ accent }) => accent || theme.colors.primary};
+  }
 `;
 
 const CTAButtons = styled(motion.div)`
   display: flex;
   gap: ${theme.spacing.sm};
   flex-wrap: wrap;
-
-  @media (max-width: ${theme.breakpoints.md}) {
-    justify-content: center;
-  }
 `;
 
 const ResumeButton = styled.a`
@@ -181,11 +171,7 @@ const CodeLine = styled.div`
 const SocialLinks = styled(motion.div)`
   display: flex;
   gap: ${theme.spacing.md};
-  margin-top: ${theme.spacing.lg};
-
-  @media (max-width: ${theme.breakpoints.md}) {
-    justify-content: center;
-  }
+  margin-top: ${theme.spacing.xs};
 `;
 
 const SocialLink = styled(motion.a)`
@@ -198,7 +184,8 @@ const SocialLink = styled(motion.a)`
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  border: 1px solid ${theme.colors.border};
+  border: 1px solid #cbd5e1;
+  background: rgba(255, 255, 255, 0.7);
 
   &:hover {
     color: ${theme.colors.primary};
@@ -213,14 +200,14 @@ const Hero = () => {
     <HeroSection id="home">
       <HeroContainer>
         <HeroContent>
-          <Greeting
+          <Eyebrow
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            Building digital experiences with <Highlight>precision</Highlight>
-          </Greeting>
-          
+            Full-Stack Developer
+          </Eyebrow>
+
           <Name
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -229,22 +216,25 @@ const Hero = () => {
             Farouk Afolabi
           </Name>
 
-          <Title
+          <Description
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <FiCpu /> Full-Stack Developer
-          </Title>
+            I build web apps for real clients with <strong>Next.js, React, Node.js and PostgreSQL</strong>, from
+            a blogging platform with its own editor to an online store with live payments. Fanshawe College
+            Web Development graduate (Dean&apos;s Honour Roll) with an engineering background.
+          </Description>
 
-          <Description
+          <Facts
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            2025 graduate of Fanshawe College specializing in React, Node.js, and responsive design.
-            I turn complex problems into elegant, user-friendly solutions.
-          </Description>
+            <Fact><FiMapPin /> London, ON, Canada</Fact>
+            <Fact accent={theme.colors.success}><FiCheckCircle /> Open work permit, no sponsorship needed</Fact>
+            <Fact accent={theme.colors.success}><FiCheckCircle /> Open to remote, hybrid or on-site</Fact>
+          </Facts>
 
           <CTAButtons
             initial={{ opacity: 0, y: 20 }}
@@ -264,7 +254,8 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.5 }}
           >
-            <SocialLink 
+            <SocialLink
+              aria-label="GitHub"
               href="https://github.com/farouk-afolabi" 
               target="_blank" 
               rel="noopener noreferrer"
@@ -272,7 +263,8 @@ const Hero = () => {
             >
               <FiGithub />
             </SocialLink>
-            <SocialLink 
+            <SocialLink
+              aria-label="LinkedIn"
               href="https://www.linkedin.com/in/farouk-afolabi/" 
               target="_blank" 
               rel="noopener noreferrer"
@@ -281,6 +273,7 @@ const Hero = () => {
               <FiLinkedin />
             </SocialLink>
             <SocialLink
+              aria-label="Email"
               href="mailto:afolabifarouk99@gmail.com"
               whileHover={{ scale: 1.1 }}
             >
@@ -299,19 +292,17 @@ const Hero = () => {
             <TerminalDot color="#febc2e" />
             <TerminalDot color="#28c840" />
           </TerminalBar>
-          <CodeLine color="#94a3b8">// farouk.js</CodeLine>
-          <CodeLine><span style={{ color: '#60a5fa' }}>const</span> <span style={{ color: '#f8fafc' }}>developer</span> <span style={{ color: '#94a3b8' }}>=</span> {'{'}</CodeLine>
-          <CodeLine>&nbsp;&nbsp;<span style={{ color: '#34d399' }}>name</span><span style={{ color: '#94a3b8' }}>:</span> <span style={{ color: '#fbbf24' }}>"Farouk Afolabi"</span><span style={{ color: '#94a3b8' }}>,</span></CodeLine>
+          <CodeLine color="#94a3b8">// farouk.ts</CodeLine>
+          <CodeLine><span style={{ color: '#60a5fa' }}>export const</span> <span style={{ color: '#f8fafc' }}>developer</span> <span style={{ color: '#94a3b8' }}>=</span> {'{'}</CodeLine>
           <CodeLine>&nbsp;&nbsp;<span style={{ color: '#34d399' }}>role</span><span style={{ color: '#94a3b8' }}>:</span> <span style={{ color: '#fbbf24' }}>"Full-Stack Developer"</span><span style={{ color: '#94a3b8' }}>,</span></CodeLine>
+          <CodeLine>&nbsp;&nbsp;<span style={{ color: '#34d399' }}>based</span><span style={{ color: '#94a3b8' }}>:</span> <span style={{ color: '#fbbf24' }}>"London, ON"</span><span style={{ color: '#94a3b8' }}>,</span></CodeLine>
           <CodeLine>&nbsp;&nbsp;<span style={{ color: '#34d399' }}>stack</span><span style={{ color: '#94a3b8' }}>:</span> [</CodeLine>
-          <CodeLine>&nbsp;&nbsp;&nbsp;&nbsp;<span style={{ color: '#fbbf24' }}>"React"</span><span style={{ color: '#94a3b8' }}>,</span> <span style={{ color: '#fbbf24' }}>"Node.js"</span><span style={{ color: '#94a3b8' }}>,</span></CodeLine>
-          <CodeLine>&nbsp;&nbsp;&nbsp;&nbsp;<span style={{ color: '#fbbf24' }}>"MongoDB"</span><span style={{ color: '#94a3b8' }}>,</span> <span style={{ color: '#fbbf24' }}>"Express"</span></CodeLine>
+          <CodeLine>&nbsp;&nbsp;&nbsp;&nbsp;<span style={{ color: '#fbbf24' }}>"Next.js"</span><span style={{ color: '#94a3b8' }}>,</span> <span style={{ color: '#fbbf24' }}>"React"</span><span style={{ color: '#94a3b8' }}>,</span> <span style={{ color: '#fbbf24' }}>"TypeScript"</span><span style={{ color: '#94a3b8' }}>,</span></CodeLine>
+          <CodeLine>&nbsp;&nbsp;&nbsp;&nbsp;<span style={{ color: '#fbbf24' }}>"Node.js"</span><span style={{ color: '#94a3b8' }}>,</span> <span style={{ color: '#fbbf24' }}>"PostgreSQL"</span><span style={{ color: '#94a3b8' }}>,</span> <span style={{ color: '#fbbf24' }}>"MongoDB"</span></CodeLine>
           <CodeLine>&nbsp;&nbsp;]<span style={{ color: '#94a3b8' }}>,</span></CodeLine>
-          <CodeLine>&nbsp;&nbsp;<span style={{ color: '#34d399' }}>available</span><span style={{ color: '#94a3b8' }}>:</span> <span style={{ color: '#60a5fa' }}>true</span></CodeLine>
+          <CodeLine>&nbsp;&nbsp;<span style={{ color: '#34d399' }}>shipped</span><span style={{ color: '#94a3b8' }}>:</span> [<span style={{ color: '#fbbf24' }}>"Jay's Blog"</span><span style={{ color: '#94a3b8' }}>,</span> <span style={{ color: '#fbbf24' }}>"B4 Atelier"</span><span style={{ color: '#94a3b8' }}>,</span> <span style={{ color: '#fbbf24' }}>"Job-Tracker"</span>]<span style={{ color: '#94a3b8' }}>,</span></CodeLine>
+          <CodeLine>&nbsp;&nbsp;<span style={{ color: '#34d399' }}>availableToStart</span><span style={{ color: '#94a3b8' }}>:</span> <span style={{ color: '#60a5fa' }}>true</span><span style={{ color: '#94a3b8' }}>,</span></CodeLine>
           <CodeLine>{'}'}<span style={{ color: '#94a3b8' }}>;</span></CodeLine>
-          <CodeLine>&nbsp;</CodeLine>
-          <CodeLine color="#94a3b8">// Open to opportunities</CodeLine>
-          <CodeLine><span style={{ color: '#60a5fa' }}>export default</span> <span style={{ color: '#f8fafc' }}>developer</span><span style={{ color: '#94a3b8' }}>;</span></CodeLine>
         </HeroVisual>
       </HeroContainer>
     </HeroSection>

@@ -4,7 +4,7 @@ import { FiBriefcase, FiMapPin, FiCalendar } from 'react-icons/fi';
 import { theme } from '../styles/theme';
 
 const ExperienceSection = styled.section`
-  background: ${theme.colors.background};
+  background: ${theme.colors.backgroundLight};
   padding: ${theme.spacing['2xl']} 0;
 `;
 
@@ -46,11 +46,6 @@ const Timeline = styled.div`
     bottom: 0;
     width: 2px;
     background: linear-gradient(to bottom, ${theme.colors.primary}, rgba(37,99,235,0.1));
-
-    @media (min-width: ${theme.breakpoints.md}) {
-      left: 50%;
-      transform: translateX(-50%);
-    }
   }
 `;
 
@@ -60,12 +55,6 @@ const TimelineItem = styled(motion.div)`
   margin-bottom: ${theme.spacing.xl};
   padding-left: 52px;
   position: relative;
-
-  @media (min-width: ${theme.breakpoints.md}) {
-    padding-left: 0;
-    width: 47%;
-    margin-left: ${({ right }) => right ? '53%' : '0'};
-  }
 `;
 
 const Dot = styled.div`
@@ -75,18 +64,41 @@ const Dot = styled.div`
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: ${({ tech }) => tech ? theme.colors.primary : theme.colors.backgroundDark};
+  background: ${theme.colors.primary};
   border: 3px solid ${theme.colors.primary};
   z-index: 1;
+`;
 
-  @media (min-width: ${theme.breakpoints.md}) {
-    left: ${({ right }) => right ? '-9px' : 'auto'};
-    right: ${({ right }) => right ? 'auto' : '-9px'};
+const OtherTitle = styled.h3`
+  max-width: 860px;
+  margin: ${theme.spacing.lg} auto ${theme.spacing.sm};
+  font-size: ${theme.fontSizes.base};
+  font-weight: 600;
+  color: ${theme.colors.textLight};
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+`;
+
+const OtherRow = styled.div`
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px ${theme.spacing.md};
+  padding: ${theme.spacing.sm} 0;
+  border-top: 1px solid ${theme.colors.border};
+  font-size: ${theme.fontSizes.sm};
+  color: ${theme.colors.textLight};
+
+  strong {
+    color: ${theme.colors.text};
+    font-weight: 600;
   }
 `;
 
 const Card = styled.div`
-  background: ${theme.colors.backgroundLight};
+  background: ${theme.colors.background};
   border-radius: 12px;
   padding: ${theme.spacing.md};
   border: 1px solid ${theme.colors.border};
@@ -135,17 +147,6 @@ const Meta = styled.span`
   gap: 4px;
 `;
 
-const TechBadge = styled.span`
-  display: inline-block;
-  background: rgba(37, 99, 235, 0.1);
-  color: ${theme.colors.primary};
-  font-size: ${theme.fontSizes.xs};
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 4px;
-  margin-bottom: 8px;
-`;
-
 const BulletList = styled.ul`
   padding-left: 16px;
   list-style-type: disc;
@@ -161,15 +162,14 @@ const Bullet = styled.li`
 
 const roles = [
   {
-    title: 'Security Guard / Life Safety Officer',
-    company: 'Cadillac Fairview',
+    title: 'Freelance Full-Stack Developer',
+    company: 'Self-employed',
     location: 'London, ON',
-    dates: 'Aug 2024 – Present',
-    tech: false,
+    dates: '2026 – Present',
     bullets: [
-      'Monitor and operate building systems, maintaining service continuity across a large commercial property.',
-      'Respond to incidents under time pressure using structured troubleshooting to resolve safety-critical situations.',
-      'Maintain detailed incident logs and reports, ensuring accurate documentation for compliance and follow-up.',
+      "Built and launched Jay's Blog for a non-technical client: Next.js, PostgreSQL and a custom admin dashboard with a rich-text editor and image uploads.",
+      'Built B4 Atelier, an online store with Paystack payments, a signed payment webhook and a phone-friendly dashboard for products, stock and orders.',
+      'Gathered requirements from non-technical owners, shipped in small reviewed pull requests, and deployed on Vercel with automated tests in CI.',
     ],
   },
   {
@@ -177,10 +177,8 @@ const roles = [
     company: 'London Public Library',
     location: 'London, ON',
     dates: 'May 2024 – Jul 2025',
-    tech: true,
     bullets: [
       'Delivered 91+ hours of one-on-one and group technology support to patrons with varying technical skill levels.',
-      'Assisted users with device setup, internet navigation, email, and common software applications.',
       'Translated complex technical concepts into accessible language for non-technical audiences.',
     ],
   },
@@ -188,27 +186,30 @@ const roles = [
     title: 'IT Support Technician',
     company: 'BİL Okulları',
     location: 'Istanbul, Turkey',
-    dates: 'Sept 2022 – Aug 2023',
-    tech: true,
+    dates: 'Sep 2022 – Aug 2023',
     bullets: [
-      'Provided helpdesk support for 200+ staff and students: hardware/software troubleshooting, OS reinstallation, and network connectivity.',
+      'Provided helpdesk support for 200+ staff and students: hardware and software troubleshooting, OS reinstallation and network connectivity, resolving most tickets without escalation.',
       'Managed user accounts and system access across Windows domain environments.',
-      'Maintained IT asset inventory and coordinated with vendors for repairs and procurement.',
-      'Delivered first-line technical support to staff and students for device, login, and connectivity issues — resolving the majority of tickets without escalation'
     ],
   },
   {
     title: 'IT Support Technician',
     company: 'Inci Yildiz Anaokullari',
     location: 'Istanbul, Turkey',
-    dates: 'Sept 2021 -  Sept2022',
-    tech: true,
+    dates: 'Sep 2021 – Sep 2022',
     bullets: [
-      'Configured and maintained workstations, printers, and network devices across multiple campus locations.',
-      'Set up, configured, and maintained AV and computing equipment across 12+ classrooms, performing routine hardware checks and resolving issues proactively',
-      'Supported staff with daily use of digital platforms and productivity tools, providing hands-on guidance that improved adoption of technology-assisted instruction', 
-      'Troubleshot connectivity, display, and software issues in real time during lessons, minimizing classroom downtime', 
+      'Configured and maintained workstations, printers, network and AV equipment across 12+ classrooms.',
+      'Troubleshot connectivity, display and software issues in real time during lessons, minimizing classroom downtime.',
     ],
+  },
+];
+
+const otherRoles = [
+  {
+    title: 'Security Guard / Life Safety Officer',
+    company: 'Cadillac Fairview',
+    location: 'London, ON',
+    dates: 'Aug 2024 – Present',
   },
 ];
 
@@ -228,13 +229,12 @@ const Experience = () => (
         {roles.map((role, i) => (
           <TimelineItem
             key={`${role.company}-${i}`}
-            right={i % 2 !== 0}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45, delay: i * 0.1 }}
           >
-            <Dot tech={role.tech} right={i % 2 !== 0} />
+            <Dot />
             <Card>
               <RoleHeader>
                 <RoleName>{role.title}</RoleName>
@@ -243,7 +243,6 @@ const Experience = () => (
                   <Meta><FiMapPin size={12} />{role.location}</Meta>
                   <Meta><FiCalendar size={12} />{role.dates}</Meta>
                 </CompanyRow>
-                {role.tech && <TechBadge>Tech-Related</TechBadge>}
               </RoleHeader>
               <BulletList>
                 {role.bullets.map((b, j) => (
@@ -254,6 +253,14 @@ const Experience = () => (
           </TimelineItem>
         ))}
       </Timeline>
+
+      <OtherTitle>Other experience</OtherTitle>
+      {otherRoles.map((role) => (
+        <OtherRow key={role.company}>
+          <span><strong>{role.title}</strong> · {role.company}, {role.location}</span>
+          <span>{role.dates}</span>
+        </OtherRow>
+      ))}
     </Container>
   </ExperienceSection>
 );

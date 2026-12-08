@@ -18,10 +18,10 @@ function App() {
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <Experience />
-        <Skills />
         <Projects />
+        <Skills />
+        <Experience />
+        <About />
         <Contact />
       </main>
       <Footer />
