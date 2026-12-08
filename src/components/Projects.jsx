@@ -131,6 +131,20 @@ const ProjectLink = styled.a`
 const Projects = () => {
   const projects = [
     {
+      title: "Jay's Blog",
+      description: 'A full-stack blogging platform built for a non-technical client. Readers get a fast, responsive blog with dark mode and rich link previews; the owner gets a private dashboard with a Word-like editor to write, draft, publish, unpublish and delete posts, edit her About page, and add cover photos and inline images (iPhone HEIC photos are converted automatically).',
+      technologies: ['Next.js 16', 'TypeScript', 'React 19', 'PostgreSQL (Neon)', 'Prisma', 'Tiptap', 'iron-session', 'bcrypt', 'Vercel Blob', 'Vercel'],
+      live: 'https://jays-blog.vercel.app',
+      image: '/images/JaysBlog.png'
+    },
+    {
+      title: 'B4 Atelier',
+      description: 'An online store and phone-friendly owner dashboard for B4 Atelier, a Nigerian ready-to-wear Ankara fashion label. Shoppers browse kaftans and boubous, pick sizes and check out in Naira with Paystack, bank transfer or pay on delivery. The owner manages products, photos, stock per size and orders from a phone, with payments confirmed by a signed webhook.',
+      technologies: ['Next.js 16', 'TypeScript', 'React 19', 'Supabase (Postgres, Auth, Storage)', 'Row-Level Security', 'Paystack', 'Zod', 'Vitest', 'Playwright', 'GitHub Actions', 'Vercel'],
+      live: 'https://b4-atelier-store.vercel.app',
+      image: '/images/B4Atelier.png'
+    },
+    {
       title: "Job-Tracker App",
       description: 'A full-stack job application tracker built as a portfolio project. Search real job listings across multiple sources, score how well each role matches your background using AI, and manage every application through your personal pipeline — from first look to offer or rejection.',
       technologies: ['React 19', 'React Router v7', 'Material UI v7', 'Recharts', 'React Context API', 'Node.js', 'Express 5', 'MongoDB Atlas', 'Mongoose', 'JWT', 'bcryptjs', 'Claude API', 'Adzuna API', 'Jooble API', 'node-cron', 'Nodemailer', 'GitHub Pages', 'Render'],
@@ -155,15 +169,6 @@ const Projects = () => {
       live: 'https://farouk-afolabi.github.io/sports-store/', 
       image: '/images/Farouks Sport store.png' 
     },
-    {
-      title: 'Todo App with React & Firebase',
-      description: 'A modern, responsive Todo application that lets users create, complete, and delete tasks in real time. It leverages React for a dynamic UI, Firebase for backend services (Firestore & Authentication), and is styled using Sass for modular and maintainable CSS.',
-      technologies: ['React', 'Firebase','Sass (SCSS)'],
-      github: 'https://github.com/farouk-afolabi/TodoApp',
-      live: 'https://farouk-afolabi.github.io/TodoApp/',
-      image: '/images/TodoApp.png'
-    }
-    ,    
     {
       title: 'TrainLinkIT',
       description: 'TrainLinkIT is a full-stack web application designed to connect users with tech training programs, job boards, and real-time messaging. Built with React and Firebase, it includes authentication, dynamic routing, and private user areas.',
@@ -210,9 +215,11 @@ const Projects = () => {
                   ))}
                 </ProjectTech>
                 <ProjectLinks>
-                  <ProjectLink href={project.github} target="_blank" rel="noopener noreferrer">
-                    <FiGithub /> GitHub
-                  </ProjectLink>
+                  {project.github && (
+                    <ProjectLink href={project.github} target="_blank" rel="noopener noreferrer">
+                      <FiGithub /> GitHub
+                    </ProjectLink>
+                  )}
                   <ProjectLink href={project.live} target="_blank" rel="noopener noreferrer">
                     <FiExternalLink /> Live Demo
                   </ProjectLink>
