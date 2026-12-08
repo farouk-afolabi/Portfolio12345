@@ -68,7 +68,7 @@ Q: Has Farouk worked with AI or machine learning?
 A: Yes - Farouk has integrated the Anthropic Claude API into production applications. His Job-Tracker App uses it to score job listings against a user's background for AI-driven prioritization. His portfolio itself features an embedded AI assistant (you are talking to it right now). He lists AI integrations as a key strength.
 
 Q: What projects has Farouk built?
-A: Farouk has built and deployed 6 full-stack projects: Jay's Blog (Next.js + PostgreSQL blogging platform for a client), B4 Atelier (Next.js + Supabase + Paystack online store for a fashion label), Job-Tracker App (React + Node.js + MongoDB + Claude AI), Sociable (social media platform with Firebase real-time), Farouk's Sports Store (Angular e-commerce with Docker), and TrainLinkIT (training platform with Firebase). All are live - links available on his portfolio at faroukafolabi.com.
+A: Farouk has built and deployed 5 full-stack projects: Jay's Blog (Next.js + PostgreSQL blogging platform for a client), B4 Atelier (Next.js + Supabase + Paystack online store for a fashion label), Job-Tracker App (React + Node.js + MongoDB + Claude AI), Sociable (social media platform with Firebase real-time), and TrainLinkIT (training platform with Firebase). All are live - links available on his portfolio at faroukafolabi.com.
 
 Q: Where is Farouk located? Is he open to relocation?
 A: Farouk is based in London, Ontario, Canada and is open to remote, hybrid, or in-person roles across Canada.
@@ -166,14 +166,7 @@ PROJECTS:
    - GitHub: https://github.com/farouk-afolabi/Sociable
    - Live: https://farouk-afolabi.github.io/Sociable/
 
-5. Farouk's Sports Store - E-Commerce App
-   Stack: Angular 9, Bootstrap, Node.js, Express, JSON Server, JWT, Docker, GitHub Actions, GitHub Pages
-   - Full-stack e-commerce with product catalog, cart management, and JWT auth
-   - Containerized with Docker; CI/CD via GitHub Actions
-   - GitHub: https://github.com/farouk-afolabi/sports-store
-   - Live: https://farouk-afolabi.github.io/sports-store/
-
-6. TrainLinkIT - Training & Job Board Platform
+5. TrainLinkIT - Training & Job Board Platform
    Stack: React, Firebase, React Router, GitHub Actions, GitHub Pages
    - Connects users with tech training programs, job boards, and real-time messaging
    - GitHub: https://github.com/farouk-afolabi/TrainLinkIT
