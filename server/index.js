@@ -68,7 +68,7 @@ Q: Has Farouk worked with AI or machine learning?
 A: Yes - Farouk has integrated the Anthropic Claude API into production applications. His Job-Tracker App uses it to score job listings against a user's background for AI-driven prioritization. His portfolio itself features an embedded AI assistant (you are talking to it right now). He lists AI integrations as a key strength.
 
 Q: What projects has Farouk built?
-A: Farouk has built and deployed 5 full-stack projects: Job-Tracker App (React + Node.js + MongoDB + Claude AI), Sociable (social media platform with Firebase real-time), Farouk's Sports Store (Angular e-commerce with Docker), TrainLinkIT (training platform with Firebase), and a Todo App. All are live - links available on his portfolio at faroukafolabi.com.
+A: Farouk has built and deployed 6 full-stack projects: Jay's Blog (Next.js + PostgreSQL blogging platform for a client), B4 Atelier (Next.js + Supabase + Paystack online store for a fashion label), Job-Tracker App (React + Node.js + MongoDB + Claude AI), Sociable (social media platform with Firebase real-time), Farouk's Sports Store (Angular e-commerce with Docker), and TrainLinkIT (training platform with Firebase). All are live - links available on his portfolio at faroukafolabi.com.
 
 Q: Where is Farouk located? Is he open to relocation?
 A: Farouk is based in London, Ontario, Canada and is open to remote, hybrid, or in-person roles across Canada.
@@ -122,9 +122,9 @@ EDUCATION:
 ---
 
 TECHNICAL SKILLS:
-- Frontend: React 19, React Router v7, Angular 9, Material UI, Bootstrap, Framer Motion, JavaScript (ES6+), TypeScript, HTML5, CSS3, Sass/SCSS
+- Frontend: React 19, Next.js 16, React Router v7, Angular 9, Material UI, Bootstrap, Framer Motion, JavaScript (ES6+), TypeScript, HTML5, CSS3, Sass/SCSS
 - Backend: Node.js, Express.js, REST API design, JWT authentication, bcryptjs, node-cron, Nodemailer (Gmail SMTP)
-- Databases: MongoDB Atlas, Mongoose, Firebase Firestore, Firebase Realtime Database, SQL
+- Databases: PostgreSQL (Neon, Supabase), Prisma, MongoDB Atlas, Mongoose, Firebase Firestore, Firebase Realtime Database, SQL
 - DevOps & Deployment: Docker, GitHub Actions (CI/CD), Render, GitHub Pages, Vercel, Git
 - APIs & Integrations: Anthropic Claude API, Adzuna Jobs API, Jooble API, Firebase Auth, Google Analytics
 
@@ -132,7 +132,25 @@ TECHNICAL SKILLS:
 
 PROJECTS:
 
-1. Job-Tracker App (Flagship Project)
+1. Jay's Blog - Client Blogging Platform
+   Stack: Next.js 16 (App Router, Server Actions), TypeScript, PostgreSQL (Neon), Prisma, Tiptap, iron-session, bcrypt, Vercel Blob, Vercel
+   - Built for a non-technical client: public blog with post pages, About page, responsive layout and dark mode
+   - Private admin dashboard with email/password sign-in (bcrypt-hashed passwords, encrypted session cookies)
+   - Word-like editor to write, draft, publish, unpublish and delete posts; editable About page
+   - Cover photos and inline images stored in Vercel Blob, with automatic iPhone HEIC to JPEG conversion
+   - Social link previews (Open Graph), sitemap and robots files
+   - Live: https://jays-blog.vercel.app
+
+2. B4 Atelier - E-Commerce Store and Owner Dashboard
+   Stack: Next.js 16, TypeScript, Supabase (Postgres, Auth, Storage, row-level security), Paystack, Zod, Vitest, Playwright, GitHub Actions, Vercel
+   - Online store for a Nigerian ready-to-wear Ankara fashion label: shop filters, product pages with sizes, bag and checkout in Naira
+   - Payments via Paystack hosted checkout with an HMAC-signed webhook, plus bank transfer and pay on delivery
+   - Prices and stock are re-checked on the server at checkout; stock is reduced in one database transaction when an order is paid
+   - Phone-friendly owner dashboard for products, photos, stock per size and the order pipeline (New, Paid, Packed, Shipped, Delivered)
+   - Unit tests with Vitest, browser tests with Playwright, CI on GitHub Actions
+   - Live: https://b4-atelier-store.vercel.app
+
+3. Job-Tracker App (Flagship Project)
    Stack: React 19, React Router v7, Material UI v7, Recharts, Node.js, Express 5, MongoDB Atlas, Mongoose, JWT, bcryptjs, Anthropic Claude API, Adzuna API, Jooble API, node-cron, Nodemailer, GitHub Pages, Render
    - Aggregates real-time job listings from Adzuna and Jooble (US & Canada)
    - Uses Anthropic Claude API to score each listing against the user's background for AI-driven prioritization
@@ -141,31 +159,25 @@ PROJECTS:
    - GitHub: https://github.com/farouk-afolabi/Job-Tracker
    - Live: https://farouk-afolabi.github.io/Job-Tracker
 
-2. Sociable - Full-Stack Social Media Platform
+4. Sociable - Full-Stack Social Media Platform
    Stack: React, Firebase (Auth + Firestore), Material UI, React Router, GitHub Actions, GitHub Pages
    - Real-time posts, comments, likes, follow/unfollow, and private messaging via Firestore subscriptions
    - Automated CI/CD with GitHub Actions
    - GitHub: https://github.com/farouk-afolabi/Sociable
    - Live: https://farouk-afolabi.github.io/Sociable/
 
-3. Farouk's Sports Store - E-Commerce App
+5. Farouk's Sports Store - E-Commerce App
    Stack: Angular 9, Bootstrap, Node.js, Express, JSON Server, JWT, Docker, GitHub Actions, GitHub Pages
    - Full-stack e-commerce with product catalog, cart management, and JWT auth
    - Containerized with Docker; CI/CD via GitHub Actions
    - GitHub: https://github.com/farouk-afolabi/sports-store
    - Live: https://farouk-afolabi.github.io/sports-store/
 
-4. TrainLinkIT - Training & Job Board Platform
+6. TrainLinkIT - Training & Job Board Platform
    Stack: React, Firebase, React Router, GitHub Actions, GitHub Pages
    - Connects users with tech training programs, job boards, and real-time messaging
    - GitHub: https://github.com/farouk-afolabi/TrainLinkIT
    - Live: https://farouk-afolabi.github.io/TrainLinkIT
-
-5. Todo App with React & Firebase
-   Stack: React, Firebase (Firestore + Auth), Sass/SCSS
-   - Real-time task management with Firestore sync and user authentication
-   - GitHub: https://github.com/farouk-afolabi/TodoApp
-   - Live: https://farouk-afolabi.github.io/TodoApp/
 
 ---
 
