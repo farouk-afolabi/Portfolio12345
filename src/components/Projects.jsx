@@ -222,7 +222,8 @@ const MoreTitle = styled.h3`
 
 const MoreGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 400px));
+  justify-content: center;
   gap: ${theme.spacing.md};
 `;
 
@@ -333,14 +334,6 @@ const more = [
     github: 'https://github.com/farouk-afolabi/Sociable',
     live: 'https://farouk-afolabi.github.io/Sociable/',
     image: '/images/Sociable.PNG',
-  },
-  {
-    title: "Farouk's Sports Store",
-    description: 'An e-commerce app with a product catalogue, cart and JWT-protected admin, containerized with Docker.',
-    tags: 'Angular · Node.js · Express · Docker',
-    github: 'https://github.com/farouk-afolabi/sports-store',
-    live: 'https://farouk-afolabi.github.io/sports-store/',
-    image: '/images/Farouks Sport store.png',
   },
   {
     title: 'TrainLinkIT',
