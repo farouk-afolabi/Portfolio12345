@@ -6,11 +6,11 @@ import { theme } from '../styles/theme';
 
 const AboutSection = styled.section`
   padding: 120px 0;
-  background: ${theme.colors.backgroundLight};
+  background: ${theme.colors.background};
   
   @media (max-width: ${theme.breakpoints.md}) {
     padding: 80px 0;
-    background: ${theme.colors.backgroundLight};
+    background: ${theme.colors.background};
   }
 `;
 
@@ -163,7 +163,7 @@ const About = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          My Journey
+          About Me
         </SectionTitle>
         
         <ContentWrapper>
@@ -192,7 +192,7 @@ const About = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 }}
             >
-              I build <HighlightText>production-grade applications</HighlightText> — from AI-powered job trackers that integrate live job feeds and Claude API scoring, to real-time social platforms backed by Firebase. Every project is deployed, live, and built to solve a real problem.
+              I build <HighlightText>production-grade applications</HighlightText> for real people: a blogging platform a non-technical writer runs on her own, an online store with live payments for a fashion label, and an AI-powered job tracker. Every project is deployed, live, and built to solve a real problem.
             </motion.p>
           </AboutText>
           

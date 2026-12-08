@@ -11,6 +11,7 @@ const ProjectsSection = styled.section`
 
 const ProjectsContainer = styled.div`
   width: 100%;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 ${theme.spacing.md};
 `;
@@ -18,219 +19,418 @@ const ProjectsContainer = styled.div`
 const SectionTitle = styled(motion.h2)`
   font-size: ${theme.fontSizes['3xl']};
   color: ${theme.colors.textDark};
-  margin-bottom: ${theme.spacing.xl};
+  margin-bottom: ${theme.spacing.sm};
   text-align: center;
-  position: relative;
-
-  &::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: -${theme.spacing.sm};
-    transform: translateX(-50%);
-    width: 60px;
-    height: 4px;
-    background-color: ${theme.colors.primary};
-  }
 `;
 
-const ProjectsGrid = styled(motion.div)`
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+const SectionIntro = styled.p`
+  text-align: center;
+  color: #94a3b8;
+  max-width: 640px;
+  margin: 0 auto ${theme.spacing.xl};
+  line-height: 1.6;
+`;
+
+/* ---------- Featured projects ---------- */
+
+const FeaturedList = styled.div`
+  display: flex;
+  flex-direction: column;
   gap: ${theme.spacing.xl};
 `;
 
-const ProjectCard = styled(motion.div)`
-  background-color: ${theme.colors.background};
-  border-radius: 12px;
+const FeaturedCard = styled(motion.article)`
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: ${theme.transitions.default};
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+
+  @media (min-width: ${theme.breakpoints.lg}) {
+    &:nth-of-type(even) > :first-of-type {
+      order: 2;
+    }
+  }
+
+  @media (max-width: ${theme.breakpoints.lg}) {
+    grid-template-columns: 1fr;
   }
 `;
 
-const ProjectImage = styled.div`
+const Shot = styled.a`
+  display: block;
+  padding: ${theme.spacing.md};
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(15, 23, 42, 0.2));
+`;
+
+const BrowserFrame = styled.div`
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease;
+
+  ${Shot}:hover & {
+    transform: translateY(-4px);
+  }
+`;
+
+const BrowserBar = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #e2e8f0;
+
+  span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #94a3b8;
+  }
+
+  small {
+    margin-left: 10px;
+    font-size: 11px;
+    color: #475569;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+`;
+
+const ShotImage = styled.img`
+  display: block;
   width: 100%;
-  height: 200px;
-  background-color: ${theme.colors.backgroundDark};
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  position: relative;
-  color: ${theme.colors.textLight};
-  font-size: ${theme.fontSizes.xl};
-  img {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    padding: 8px;
-    object-position: top;
-    transition: transform 0.3s ease;
-  }
-
-  &:hover img {
-    transform: scale(1.05); 
-  }
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
 `;
 
-const ProjectContent = styled.div`
+const FeaturedBody = styled.div`
   padding: ${theme.spacing.lg};
-`;
-
-const ProjectTitle = styled.h3`
-  font-size: ${theme.fontSizes.xl};
-  color: ${theme.colors.text};
-  margin-bottom: ${theme.spacing.sm};
-`;
-
-const ProjectDescription = styled.p`
-  font-size: ${theme.fontSizes.base};
-  color: ${theme.colors.textLight};
-  margin-bottom: ${theme.spacing.md};
-`;
-
-const ProjectTech = styled.div`
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: ${theme.spacing.sm};
-  margin-bottom: ${theme.spacing.md};
+
+  @media (max-width: ${theme.breakpoints.sm}) {
+    padding: ${theme.spacing.md};
+  }
 `;
 
-const TechTag = styled.span`
-  font-size: ${theme.fontSizes.sm};
-  padding: ${theme.spacing.xs} ${theme.spacing.sm};
-  background-color: ${theme.colors.backgroundDark};
+const Kind = styled.span`
+  align-self: flex-start;
+  font-size: ${theme.fontSizes.xs};
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: ${({ client }) => (client ? '#fbbf24' : '#93c5fd')};
+  background: ${({ client }) => (client ? 'rgba(251, 191, 36, 0.12)' : 'rgba(147, 197, 253, 0.12)')};
+`;
+
+const FeaturedTitle = styled.h3`
+  margin: 0;
+  font-size: ${theme.fontSizes['2xl']};
   color: ${theme.colors.textDark};
-  border-radius: 4px;
 `;
 
-const ProjectLinks = styled.div`
-  display: flex;
-  gap: ${theme.spacing.md};
+const Summary = styled.p`
+  color: #cbd5e1;
+  line-height: 1.6;
 `;
 
-const ProjectLink = styled.a`
-  display: flex;
-  align-items: center;
-  gap: ${theme.spacing.xs};
-  color: ${theme.colors.primary};
+const Highlights = styled.ul`
+  margin: 0;
+  padding-left: 18px;
+  color: #cbd5e1;
   font-size: ${theme.fontSizes.sm};
-  transition: ${theme.transitions.default};
+  line-height: 1.6;
 
-  &:hover {
+  li + li {
+    margin-top: 6px;
+  }
+
+  li::marker {
     color: ${theme.colors.secondary};
   }
 `;
 
-const Projects = () => {
-  const projects = [
-    {
-      title: "Jay's Blog",
-      description: 'A full-stack blogging platform built for a non-technical client. Readers get a fast, responsive blog with dark mode and rich link previews; the owner gets a private dashboard with a Word-like editor to write, draft, publish, unpublish and delete posts, edit her About page, and add cover photos and inline images (iPhone HEIC photos are converted automatically).',
-      technologies: ['Next.js 16', 'TypeScript', 'React 19', 'PostgreSQL (Neon)', 'Prisma', 'Tiptap', 'iron-session', 'bcrypt', 'Vercel Blob', 'Vercel'],
-      live: 'https://jays-blog.vercel.app',
-      image: '/images/JaysBlog.png'
-    },
-    {
-      title: 'B4 Atelier',
-      description: 'An online store and phone-friendly owner dashboard for B4 Atelier, a Nigerian ready-to-wear Ankara fashion label. Shoppers browse kaftans and boubous, pick sizes and check out in Naira with Paystack, bank transfer or pay on delivery. The owner manages products, photos, stock per size and orders from a phone, with payments confirmed by a signed webhook.',
-      technologies: ['Next.js 16', 'TypeScript', 'React 19', 'Supabase (Postgres, Auth, Storage)', 'Row-Level Security', 'Paystack', 'Zod', 'Vitest', 'Playwright', 'GitHub Actions', 'Vercel'],
-      live: 'https://b4-atelier-store.vercel.app',
-      image: '/images/B4Atelier.png'
-    },
-    {
-      title: "Job-Tracker App",
-      description: 'A full-stack job application tracker built as a portfolio project. Search real job listings across multiple sources, score how well each role matches your background using AI, and manage every application through your personal pipeline — from first look to offer or rejection.',
-      technologies: ['React 19', 'React Router v7', 'Material UI v7', 'Recharts', 'React Context API', 'Node.js', 'Express 5', 'MongoDB Atlas', 'Mongoose', 'JWT', 'bcryptjs', 'Claude API', 'Adzuna API', 'Jooble API', 'node-cron', 'Nodemailer', 'GitHub Pages', 'Render'],
-      github: 'https://github.com/farouk-afolabi/Job-Tracker',
-      live: 'https://farouk-afolabi.github.io/Job-Tracker',
-      image: '/images/Job Tracker.png' 
-    },
-    {
-      title: 'Sociable',
-      description: 'Sociable is a full-stack social media web application which was designed to provide users with a seamless and modern social media experience. The app allows registered users to create posts, comment, like, follow others, and engage in real-time private messaging.',
-      technologies: ['React', 'Firebase (Auth + Firestore)','React Router', 'Material UI','GitHub Actions', 'GitHub Pages'],
-      github: 'https://github.com/farouk-afolabi/Sociable',
-      live: 'https://farouk-afolabi.github.io/Sociable/',
-      image: '/images/Sociable.PNG'
-    },
+const Tags = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: ${theme.spacing.xs} 0 0;
+`;
 
-    {
-      title: "Farouk's Sports Store",
-      description: 'Sports Store is a full-stack e-commerce application built with Angular 9 and Node.js. It features a responsive UI, JWT authentication, a mock API powered by JSON Server and Express, and full cart and product management functionality.',
-      technologies: ['Angular 9', 'Bootstrap', 'Node.js', 'Express', 'JSON Server', 'JWT', 'Docker', 'Github Pages', 'Github Actions'],
-      github: 'https://github.com/farouk-afolabi/sports-store',
-      live: 'https://farouk-afolabi.github.io/sports-store/', 
-      image: '/images/Farouks Sport store.png' 
-    },
-    {
-      title: 'TrainLinkIT',
-      description: 'TrainLinkIT is a full-stack web application designed to connect users with tech training programs, job boards, and real-time messaging. Built with React and Firebase, it includes authentication, dynamic routing, and private user areas.',
-      technologies: ['React', 'Firebase', 'React Router', 'GitHub Actions', 'GitHub Pages'],
-      github: 'https://github.com/farouk-afolabi/TrainLinkIT',
-      live: 'https://farouk-afolabi.github.io/TrainLinkIT',
-      image: '/images/TrainLinkIT.PNG' 
-    }
-    
-  ];
+const Tag = styled.li`
+  font-size: ${theme.fontSizes.xs};
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #bfdbfe;
+  background: rgba(59, 130, 246, 0.15);
+`;
 
-  return (
-    <ProjectsSection id="projects">
-      <ProjectsContainer>
-        <SectionTitle
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          My Projects
-        </SectionTitle>
-        <ProjectsGrid
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-        >
-          {projects.map((project, index) => (
-            <ProjectCard
-              key={project.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
-            >
-              <ProjectImage> <img src={project.image} alt={project.title} /></ProjectImage>
-              <ProjectContent>
-                <ProjectTitle>{project.title}</ProjectTitle>
-                <ProjectDescription>{project.description}</ProjectDescription>
-                <ProjectTech>
-                  {project.technologies.map((tech) => (
-                    <TechTag key={tech}>{tech}</TechTag>
-                  ))}
-                </ProjectTech>
-                <ProjectLinks>
-                  {project.github && (
-                    <ProjectLink href={project.github} target="_blank" rel="noopener noreferrer">
-                      <FiGithub /> GitHub
-                    </ProjectLink>
-                  )}
-                  <ProjectLink href={project.live} target="_blank" rel="noopener noreferrer">
-                    <FiExternalLink /> Live Demo
-                  </ProjectLink>
-                </ProjectLinks>
-              </ProjectContent>
-            </ProjectCard>
-          ))}
-        </ProjectsGrid>
-      </ProjectsContainer>
-    </ProjectsSection>
-  );
+const Links = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: ${theme.spacing.sm};
+  margin-top: auto;
+  padding-top: ${theme.spacing.sm};
+`;
+
+const PrimaryLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  font-size: ${theme.fontSizes.sm};
+  font-weight: 600;
+  background: ${theme.colors.primary};
+  color: #fff;
+  transition: ${theme.transitions.default};
+
+  &:hover {
+    background: ${theme.colors.secondary};
+  }
+`;
+
+const SecondaryLink = styled(PrimaryLink)`
+  background: transparent;
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+`;
+
+/* ---------- More projects ---------- */
+
+const MoreTitle = styled.h3`
+  margin: ${theme.spacing['2xl']} 0 ${theme.spacing.md};
+  font-size: ${theme.fontSizes.xl};
+  color: ${theme.colors.textDark};
+  text-align: center;
+`;
+
+const MoreGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: ${theme.spacing.md};
+`;
+
+const MoreCard = styled(motion.article)`
+  display: flex;
+  flex-direction: column;
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+    background: #fff;
+  }
+`;
+
+const MoreBody = styled.div`
+  padding: ${theme.spacing.md};
+  display: flex;
+  flex-direction: column;
+  gap: ${theme.spacing.xs};
+  flex: 1;
+
+  h4 {
+    margin: 0;
+    font-size: ${theme.fontSizes.lg};
+    color: ${theme.colors.textDark};
+  }
+
+  p {
+    font-size: ${theme.fontSizes.sm};
+    color: #cbd5e1;
+    line-height: 1.6;
+  }
+`;
+
+const TextLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: ${theme.fontSizes.sm};
+  font-weight: 600;
+  color: #93c5fd;
+
+  &:hover {
+    color: #fff;
+  }
+`;
+
+const featured = [
+  {
+    title: "Jay's Blog",
+    kind: 'Client project',
+    client: true,
+    summary:
+      'A blogging platform for a writer with no technical background. She signs in, writes in a Word-like editor and publishes, with no developer needed.',
+    highlights: [
+      'Custom admin dashboard: write, save drafts, publish, unpublish and delete posts, and edit the About page.',
+      'Secure sign-in built from scratch with bcrypt-hashed passwords, encrypted session cookies and protected routes.',
+      'Cover photos and inline images uploaded to Vercel Blob, with iPhone HEIC photos converted automatically in the browser.',
+    ],
+    tags: ['Next.js 16', 'TypeScript', 'PostgreSQL', 'Prisma', 'Tiptap', 'Vercel'],
+    live: 'https://jays-blog.vercel.app',
+    image: '/images/JaysBlog.png',
+  },
+  {
+    title: 'B4 Atelier',
+    kind: 'Client project',
+    client: true,
+    summary:
+      'An online store for a Nigerian ready-to-wear Ankara label, with a dashboard the owner runs from a phone.',
+    highlights: [
+      'Checkout in Naira with Paystack, bank transfer or pay on delivery. Prices and stock are re-checked on the server, never trusted from the browser.',
+      'Payments confirmed by an HMAC-signed webhook. Stock is updated in a single database transaction so orders are never double-counted.',
+      'Supabase Postgres with row-level security, unit tests in Vitest and phone and desktop browser tests in Playwright, run on every push.',
+    ],
+    tags: ['Next.js 16', 'TypeScript', 'Supabase', 'Paystack', 'Playwright', 'GitHub Actions'],
+    live: 'https://b4-atelier-store.vercel.app',
+    image: '/images/B4Atelier.png',
+  },
+  {
+    title: 'Job-Tracker',
+    kind: 'Personal project',
+    summary:
+      'A job search tool that pulls real listings from several job boards and uses AI to score how well each role fits your background.',
+    highlights: [
+      'Aggregates live listings from the Adzuna and Jooble APIs for Canada and the US.',
+      'Scores each listing against the user’s background with the Claude API, then tracks applications from first look to offer.',
+      'React front end on GitHub Pages and a Node/Express API on Render with JWT auth, rate limiting and daily email digests.',
+    ],
+    tags: ['React 19', 'Node.js', 'Express', 'MongoDB', 'Claude API', 'JWT'],
+    github: 'https://github.com/farouk-afolabi/Job-Tracker',
+    live: 'https://farouk-afolabi.github.io/Job-Tracker',
+    image: '/images/Job Tracker.png',
+  },
+];
+
+const more = [
+  {
+    title: 'Sociable',
+    description: 'A social media app with posts, comments, likes, follows and real-time private messaging.',
+    tags: 'React · Firebase · Material UI',
+    github: 'https://github.com/farouk-afolabi/Sociable',
+    live: 'https://farouk-afolabi.github.io/Sociable/',
+    image: '/images/Sociable.PNG',
+  },
+  {
+    title: "Farouk's Sports Store",
+    description: 'An e-commerce app with a product catalogue, cart and JWT-protected admin, containerized with Docker.',
+    tags: 'Angular · Node.js · Express · Docker',
+    github: 'https://github.com/farouk-afolabi/sports-store',
+    live: 'https://farouk-afolabi.github.io/sports-store/',
+    image: '/images/Farouks Sport store.png',
+  },
+  {
+    title: 'TrainLinkIT',
+    description: 'A platform connecting people with tech training programs, job boards and real-time messaging.',
+    tags: 'React · Firebase · React Router',
+    github: 'https://github.com/farouk-afolabi/TrainLinkIT',
+    live: 'https://farouk-afolabi.github.io/TrainLinkIT',
+    image: '/images/TrainLinkIT.PNG',
+  },
+];
+
+const fadeUp = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-60px' },
+  transition: { duration: 0.5 },
 };
 
-export default Projects; 
+const Projects = () => (
+  <ProjectsSection id="projects">
+    <ProjectsContainer>
+      <SectionTitle {...fadeUp}>Featured Projects</SectionTitle>
+      <SectionIntro>
+        Real apps in production: two built for clients, and an AI-powered tool I built for my own job search.
+      </SectionIntro>
+
+      <FeaturedList>
+        {featured.map((project) => (
+          <FeaturedCard key={project.title} {...fadeUp}>
+            <Shot href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`}>
+              <BrowserFrame>
+                <BrowserBar>
+                  <span /><span /><span />
+                  <small>{project.live.replace('https://', '')}</small>
+                </BrowserBar>
+                <ShotImage src={project.image} alt={`${project.title} screenshot`} loading="lazy" />
+              </BrowserFrame>
+            </Shot>
+            <FeaturedBody>
+              <Kind client={project.client}>{project.kind}</Kind>
+              <FeaturedTitle>{project.title}</FeaturedTitle>
+              <Summary>{project.summary}</Summary>
+              <Highlights>
+                {project.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </Highlights>
+              <Tags>
+                {project.tags.map((t) => (
+                  <Tag key={t}>{t}</Tag>
+                ))}
+              </Tags>
+              <Links>
+                <PrimaryLink href={project.live} target="_blank" rel="noopener noreferrer">
+                  <FiExternalLink /> Live site
+                </PrimaryLink>
+                {project.github && (
+                  <SecondaryLink href={project.github} target="_blank" rel="noopener noreferrer">
+                    <FiGithub /> Code
+                  </SecondaryLink>
+                )}
+              </Links>
+            </FeaturedBody>
+          </FeaturedCard>
+        ))}
+      </FeaturedList>
+
+      <MoreTitle>More projects</MoreTitle>
+      <MoreGrid>
+        {more.map((project) => (
+          <MoreCard key={project.title} {...fadeUp}>
+            <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" />
+            <MoreBody>
+              <h4>{project.title}</h4>
+              <p>{project.description}</p>
+              <p><strong>{project.tags}</strong></p>
+              <Links>
+                <TextLink href={project.live} target="_blank" rel="noopener noreferrer">
+                  <FiExternalLink /> Live
+                </TextLink>
+                <TextLink href={project.github} target="_blank" rel="noopener noreferrer">
+                  <FiGithub /> Code
+                </TextLink>
+              </Links>
+            </MoreBody>
+          </MoreCard>
+        ))}
+      </MoreGrid>
+    </ProjectsContainer>
+  </ProjectsSection>
+);
+
+export default Projects;

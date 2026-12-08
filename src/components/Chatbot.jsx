@@ -38,6 +38,17 @@ const ToggleButton = styled.button`
     animation: none;
     box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
   }
+
+  /* On phones, shrink to a round icon so it doesn't cover page buttons */
+  @media (max-width: ${theme.breakpoints.md}) {
+    bottom: 16px;
+    right: 16px;
+    width: 52px;
+    padding: 0;
+    justify-content: center;
+
+    .label { display: none; }
+  }
 `;
 
 const ChatWindow = styled.div`
@@ -54,6 +65,13 @@ const ChatWindow = styled.div`
   flex-direction: column;
   z-index: 1001;
   overflow: hidden;
+
+  @media (max-width: ${theme.breakpoints.md}) {
+    right: 16px;
+    bottom: 80px;
+    width: calc(100vw - 32px);
+    max-width: 360px;
+  }
 `;
 
 const ChatHeader = styled.div`
@@ -200,8 +218,8 @@ const Chatbot = () => {
 
   return (
     <>
-      <ToggleButton onClick={() => setOpen(o => !o)} aria-label="Open chatbot">
-        {open ? <FiX /> : <><FiCpu /> Ask AI about me</>}
+      <ToggleButton onClick={() => setOpen(o => !o)} aria-label={open ? 'Close AI assistant' : 'Ask AI about me'}>
+        {open ? <FiX /> : <><FiCpu /> <span className="label">Ask AI about me</span></>}
       </ToggleButton>
       {open && (
         <ChatWindow>
